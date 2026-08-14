@@ -1,0 +1,16 @@
+res://temp_screenshot.gd
+res://temp_dumpmats.gd
+res://scripts/game/Game3D.gd
+res://test_doore.gd
+res://scenes/game/Game3D.tscn
+res://scenes/game/map.tscn
+res://test_refactor_walls.gd
+res://test_refactor_doors.gd
+res://scripts/game/DoorSystem.gd
+res://scripts/game/Player.gd
+res://scenes/game/Player.tscn
+res://scripts/game/LevelBuilder.gd
+res://scripts/game/LevelMeasure.gd
+res://scripts/game/GameHud.gd
+res://scripts/main/Main.gd
+res://test_refactor_geom.gd

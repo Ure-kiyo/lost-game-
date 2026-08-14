@@ -1,0 +1,10 @@
+{
+  "description": "Streamline project collaboration with an intuitive platform that enhances team communication, task management, and productivity for professionals.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

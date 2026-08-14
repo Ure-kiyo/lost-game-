@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://test_refactor_geom.gd" id="1_geom"]
+
+[node name="TestGeom" type="Node"]
+script = ExtResource("1_geom")

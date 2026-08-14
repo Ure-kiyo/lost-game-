@@ -1,0 +1,300 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323:wght@400&display=swap');
+@import 'tailwindcss';
+
+/* ── Minecraft raw texture base ─────────────────────────────── */
+:root {
+  --mc-cherry-planks: url('https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.4/assets/minecraft/textures/block/cherry_planks.png');
+  --mc-deepslate-tiles: url('https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.4/assets/minecraft/textures/block/deepslate_tiles.png');
+  --mc-stone: url('https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.4/assets/minecraft/textures/block/stone.png');
+  --mc-cobblestone: url('https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.4/assets/minecraft/textures/block/cobblestone.png');
+  --mc-cherry-leaves: url('https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.4/assets/minecraft/textures/block/cherry_leaves.png');
+  --mc-snow: url('https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.4/assets/minecraft/textures/block/snow.png');
+  --mc-grass-top: url('https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.4/assets/minecraft/textures/block/grass_block_top.png');
+  --mc-dirt: url('https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.4/assets/minecraft/textures/block/dirt.png');
+  --mc-oak-planks: url('https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.4/assets/minecraft/textures/block/oak_planks.png');
+  --mc-netherrack: url('https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.4/assets/minecraft/textures/block/netherrack.png');
+  --mc-pink-petals: url('https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.4/assets/minecraft/textures/block/pink_petals_1.png');
+  --mc-cherry-log: url('https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/1.21.4/assets/minecraft/textures/block/cherry_log.png');
+
+  /* Palette derived from Minecraft cherry biome */
+  --cherry-pink: #D87DA0;
+  --cherry-light: #F2B8D0;
+  --spring-green: #5DAD35;
+  --spring-light: #8CD45A;
+  --snow-white: #F0EEE8;
+  --mc-dark: #1A1A1F;
+  --mc-panel: #2D2D35;
+  --mc-border-hi: #666672;
+  --mc-border-lo: #111118;
+  --mc-text: #FFFFFF;
+  --mc-text-shadow: #3F3F3F;
+  --mc-gold: #FFAA00;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: 'VT323', monospace;
+  background: var(--mc-dark);
+  color: var(--mc-text);
+  margin: 0;
+  overflow-x: hidden;
+  image-rendering: pixelated;
+}
+
+/* ── Pixel font utility ─────────────────────────────────────── */
+.font-pixel { font-family: 'Press Start 2P', monospace; }
+.font-vt { font-family: 'VT323', monospace; }
+
+/* pixel text shadow */
+.text-shadow-pixel {
+  text-shadow: 2px 2px 0 #3F3F3F;
+}
+.text-shadow-pink {
+  text-shadow: 2px 2px 0 #7A2040;
+}
+.text-shadow-green {
+  text-shadow: 2px 2px 0 #1E5A00;
+}
+.text-shadow-gold {
+  text-shadow: 2px 2px 0 #7A4A00;
+}
+
+/* ── Tiled texture backgrounds ──────────────────────────────── */
+.bg-deepslate {
+  background-image: var(--mc-deepslate-tiles);
+  background-size: 64px 64px;
+  background-repeat: repeat;
+  image-rendering: pixelated;
+}
+.bg-stone {
+  background-image: var(--mc-stone);
+  background-size: 48px 48px;
+  background-repeat: repeat;
+  image-rendering: pixelated;
+}
+.bg-cherry-planks {
+  background-image: var(--mc-cherry-planks);
+  background-size: 48px 48px;
+  background-repeat: repeat;
+  image-rendering: pixelated;
+}
+.bg-oak-planks {
+  background-image: var(--mc-oak-planks);
+  background-size: 48px 48px;
+  background-repeat: repeat;
+  image-rendering: pixelated;
+}
+.bg-cobble {
+  background-image: var(--mc-cobblestone);
+  background-size: 48px 48px;
+  background-repeat: repeat;
+  image-rendering: pixelated;
+}
+.bg-snow-tex {
+  background-image: var(--mc-snow);
+  background-size: 48px 48px;
+  background-repeat: repeat;
+  image-rendering: pixelated;
+}
+.bg-dirt {
+  background-image: var(--mc-dirt);
+  background-size: 48px 48px;
+  background-repeat: repeat;
+  image-rendering: pixelated;
+}
+.bg-cherry-leaves {
+  background-image: var(--mc-cherry-leaves);
+  background-size: 48px 48px;
+  background-repeat: repeat;
+  image-rendering: pixelated;
+}
+.bg-cherry-log {
+  background-image: var(--mc-cherry-log);
+  background-size: 48px 48px;
+  background-repeat: repeat;
+  image-rendering: pixelated;
+}
+
+/* ── Classic Minecraft panel ─────────────────────────────────── */
+/* Uses inset box-shadow for the bevel effect, like Minecraft inventory GUI */
+.mc-panel {
+  background: rgba(20, 20, 26, 0.92);
+  border: 4px solid transparent;
+  border-image: none;
+  box-shadow:
+    inset 2px 2px 0 rgba(255,255,255,0.15),
+    inset -2px -2px 0 rgba(0,0,0,0.6),
+    0 0 0 2px #111118,
+    0 4px 24px rgba(0,0,0,0.8);
+  outline: 2px solid #666672;
+  outline-offset: -2px;
+}
+
+/* Lighter variant for nested content */
+.mc-panel-inner {
+  background: rgba(30, 30, 38, 0.85);
+  box-shadow:
+    inset 1px 1px 0 rgba(0,0,0,0.5),
+    inset -1px -1px 0 rgba(255,255,255,0.06);
+  outline: 1px solid #444;
+}
+
+/* ── Minecraft-style slot ────────────────────────────────────── */
+.mc-slot {
+  background: rgba(10, 10, 14, 0.7);
+  box-shadow:
+    inset 2px 2px 0 rgba(0,0,0,0.7),
+    inset -1px -1px 0 rgba(255,255,255,0.12);
+  outline: 1px solid #333;
+}
+
+/* ── Minecraft button ───────────────────────────────────────── */
+.mc-btn {
+  font-family: 'VT323', monospace;
+  font-size: 20px;
+  background: rgba(100, 100, 110, 0.85);
+  color: #E0E0E0;
+  text-shadow: 2px 2px 0 #3F3F3F;
+  box-shadow:
+    inset 2px 2px 0 rgba(255,255,255,0.25),
+    inset -2px -2px 0 rgba(0,0,0,0.5),
+    0 2px 0 #000;
+  border: none;
+  outline: 2px solid #222;
+  cursor: pointer;
+  transition: filter 0.1s, transform 0.1s;
+  image-rendering: pixelated;
+  letter-spacing: 0.5px;
+}
+.mc-btn:hover {
+  filter: brightness(1.25);
+  color: #FFE87F;
+  text-shadow: 2px 2px 0 #7A6000;
+}
+.mc-btn:active {
+  transform: translateY(2px);
+  box-shadow:
+    inset 2px 2px 0 rgba(0,0,0,0.4),
+    inset -2px -2px 0 rgba(255,255,255,0.1),
+    0 0 0 #000;
+}
+
+/* Pink cherry button */
+.mc-btn-pink {
+  background: rgba(180, 90, 130, 0.9);
+  color: #FFE0EE;
+  text-shadow: 2px 2px 0 #5A001A;
+  box-shadow:
+    inset 2px 2px 0 rgba(255,180,210,0.35),
+    inset -2px -2px 0 rgba(0,0,0,0.5),
+    0 2px 0 #000;
+}
+.mc-btn-pink:hover {
+  filter: brightness(1.2);
+  color: #FFE87F;
+  text-shadow: 2px 2px 0 #7A4A00;
+}
+
+/* Green button */
+.mc-btn-green {
+  background: rgba(60, 130, 40, 0.9);
+  color: #D8FFD0;
+  text-shadow: 2px 2px 0 #0A3000;
+  box-shadow:
+    inset 2px 2px 0 rgba(150,255,100,0.25),
+    inset -2px -2px 0 rgba(0,0,0,0.5),
+    0 2px 0 #000;
+}
+.mc-btn-green:hover {
+  filter: brightness(1.2);
+  color: #FFE87F;
+  text-shadow: 2px 2px 0 #7A6000;
+}
+
+/* ── Pixel divider ──────────────────────────────────────────── */
+.mc-divider {
+  height: 2px;
+  background: linear-gradient(to right, transparent, #666672, #D87DA0, #666672, transparent);
+  margin: 8px 0;
+}
+
+/* ── Scrollbar ──────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #111; }
+::-webkit-scrollbar-thumb { background: #555; }
+
+/* ── Animations ─────────────────────────────────────────────── */
+@keyframes pixelFadeIn {
+  from { opacity: 0; transform: scale(0.97); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes petalDrift {
+  0%   { transform: translateY(-20px) rotate(0deg) translateX(0px); opacity: 0; }
+  5%   { opacity: 1; }
+  95%  { opacity: 0.7; }
+  100% { transform: translateY(110vh) rotate(720deg) translateX(60px); opacity: 0; }
+}
+@keyframes snowDrift {
+  0%   { transform: translateY(-16px) translateX(0); opacity: 0; }
+  8%   { opacity: 0.8; }
+  100% { transform: translateY(110vh) translateX(25px); opacity: 0; }
+}
+@keyframes floatBob {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-6px); }
+}
+@keyframes glowPulse {
+  0%, 100% { filter: drop-shadow(0 0 8px rgba(216,125,160,0.6)); }
+  50%       { filter: drop-shadow(0 0 20px rgba(216,125,160,0.9)); }
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+@keyframes countdown {
+  from { stroke-dashoffset: 0; }
+  to   { stroke-dashoffset: 283; }
+}
+@keyframes urgentFlash {
+  0%, 100% { color: #FF4444; }
+  50%       { color: #FF9999; }
+}
+@keyframes slideRight {
+  from { transform: translateX(-16px); opacity: 0; }
+  to   { transform: translateX(0); opacity: 1; }
+}
+
+.anim-fadein  { animation: pixelFadeIn 0.35s ease forwards; }
+.anim-float   { animation: floatBob 2.8s ease-in-out infinite; }
+.anim-glow    { animation: glowPulse 2s ease-in-out infinite; }
+.anim-blink   { animation: blink 1s step-start infinite; }
+.anim-urgent  { animation: urgentFlash 0.5s ease-in-out infinite; }
+.anim-slide   { animation: slideRight 0.3s ease forwards; }
+
+/* ── Pixel cursor ────────────────────────────────────────────── */
+.cursor-pixel { cursor: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAgAAAAICAYAAADED76LAAAAHklEQVQoU2NkYGD4z8BAAoxqGFUwqoCBgQEDAAAIZAABWrMTGQAAAABJRU5ErkJggg==") 4 4, pointer; }
+
+/* ── Level badge colors ──────────────────────────────────────── */
+.badge-easy   { color: #8CD45A; text-shadow: 1px 1px 0 #1E5A00; }
+.badge-medium { color: #FFAA00; text-shadow: 1px 1px 0 #7A4A00; }
+.badge-hard   { color: #FF6060; text-shadow: 1px 1px 0 #7A0000; }
+
+/* Range slider pixel style */
+.range-mc {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  background: rgba(0,0,0,0.5);
+  outline: 2px solid #333;
+  image-rendering: pixelated;
+}
+.range-mc::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px;
+  height: 14px;
+  background: #D87DA0;
+  outline: 2px solid #5A001A;
+  cursor: pointer;
+  image-rendering: pixelated;
+}
