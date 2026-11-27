@@ -57,6 +57,7 @@ func _physics_process(delta: float) -> void:
 	velocity.x = dir.x * speed
 	velocity.z = dir.z * speed
 	move_and_slide()
+\\looking 
 	if play_bounds.size != Vector2.ZERO:
 		var p := global_position
 		p.x = clampf(p.x, play_bounds.position.x, play_bounds.end.x)
